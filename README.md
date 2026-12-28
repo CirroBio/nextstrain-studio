@@ -6,6 +6,8 @@ A Cirro app for building, exploring and sharing [Nextstrain](https://nextstrain.
 - **Open files.** Drop Auspice JSONs, sidecars, Newick trees, narratives or metadata tables. They open in the browser and nothing is uploaded.
 - **Cirro projects.** Sign in to a Cirro tenant to open the Nextstrain builds kept in a project, upload new ones, and run builds on Cirro's compute: phylogenies from sequences or from an existing tree, Nextclade, and ingest from NCBI Virus. Share builds with other projects through Cirro, or publish them to nextstrain.org as a community build.
 
+Work on the app is paused; [docs/status.md](docs/status.md) says where it stands and how to pick it up.
+
 The aim is a private place to build and iterate on Nextstrain analyses, with a short path from there to sharing them with other groups or the world.
 
 ## How it fits together

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Nextstrain Studio: a Cirro OAuth app (static React/Vite) that embeds Auspice, plus the Nextflow pipelines that make what it shows. README.md describes the layout; keep it and this file current when structure or purpose changes.
+Nextstrain Studio: a Cirro OAuth app (static React/Vite) that embeds Auspice, plus the Nextflow pipelines that make what it shows. README.md describes the layout; keep it and this file current when structure or purpose changes. Work is paused: read `docs/status.md` before starting, and update it when work resumes.
 
 ## Contracts
 
