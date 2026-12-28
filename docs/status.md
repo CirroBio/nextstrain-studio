@@ -20,6 +20,8 @@ In a same-origin frame the demo build's tree and controls drew. The map's backgr
 1. **Wait for the gallery to offer an isolated frame** for a page of an app's own. This keeps the rule in CLAUDE.md. The page would probably have to be a single file, so `viewer/build.cjs` would need a one-file build. Check whether the gallery has added this before anything else.
 2. **Use a same-origin frame in the gallery build only.** A script that got past Auspice's sanitizing and the gallery's script rules could then act as the app. This breaks the rule in CLAUDE.md, so it needs a decision by the project's owner.
 
+Before either, bring the dependencies up to date. The repository's Dependabot page lists alerts, nearly all in packages Auspice brings into `viewer/`, some of them in the code that sanitizes text from datasets. The isolated frame is what keeps such faults away from the app and its sign-in, which counts against choice 2.
+
 ## Then, for a gallery build
 
 - Make it a second build mode, with relative links and a `cirro-app.json`, and leave the standalone build unchanged. `src/main.tsx` refuses to run in a frame, which the gallery build must allow.
