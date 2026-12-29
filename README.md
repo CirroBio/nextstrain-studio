@@ -21,7 +21,7 @@ Cirro project datasets ───┘        │
 
 - **src/**: the studio, a static React app. It signs in with Cirro (OAuth, PKCE, no backend), finds Nextstrain builds in projects, uploads, launches pipelines, and fetches public datasets.
 - **viewer/**: [Auspice](https://github.com/nextstrain/auspice), built with this app's customizations into static files (`public/viewer/`). It runs in an `<iframe sandbox>` without `allow-same-origin`, so nothing in a dataset can reach the user's Cirro sign-in; the studio passes it the dataset's files with `postMessage`.
-- **pipelines/**: Nextflow pipelines and their Cirro process configurations: `build`, `build-from-tree`, `nextclade`, `ingest-ncbi`. Parameters are in [docs/pipeline-params.md](docs/pipeline-params.md). The app registers them itself: the first time a project member who may add custom pipelines (a pipeline developer) opens a project, the project page offers to set them up, with the configuration bundled in the app and the code at the commit the app was built from. Until then, builds open and upload but can't be run there.
+- **pipelines/**: Nextflow pipelines and their Cirro process configurations: `build`, `build-from-tree`, `nextclade`, `ingest-ncbi`. Parameters are in [docs/pipeline-params.md](docs/pipeline-params.md). The app registers them itself: the first time a project member who may add custom pipelines (a pipeline developer) opens a project, the project page offers to set them up, with the configuration bundled in the app and the code at the last commit that changed a pipeline ([how the version is chosen](docs/status.md#the-pipelines-version)). Until then, builds open and upload but can't be run there.
 - **catalog/**: the public catalog and its checker.
 - **public/demo/**: demo data (the Zika tutorial's sequences and metadata, a tree, and the build made from them) that the app offers for trying pipelines and uploads; see its README.
 - **docs/dataset-layout.md**: what counts as a Nextstrain dataset in Cirro: the contract between the pipelines and the app.
@@ -45,7 +45,7 @@ The pipelines run locally with Docker; see each `pipelines/<name>/README.md`.
 
 ## Deploying
 
-`.github/workflows/pages.yml` tests, builds and publishes to GitHub Pages from `main`, with `deploy/tenants.json` as the tenant list. Each tenant whose users should sign in registers the production callback URL (the Pages address plus `/nextstrain-studio/`) with discovery enabled; see the Cirro app kit's deployment guide.
+`.github/workflows/pages.yml` tests, builds and publishes to GitHub Pages from `main`, with `deploy/tenants.json` as the tenant list. That list is public, so it names only Cirro's own tenants; everyone else types the first part of their Cirro address. Each tenant whose users should sign in registers the production callback URL (the Pages address plus `/nextstrain-studio/`) with discovery enabled; see the Cirro app kit's deployment guide.
 
 ## License
 

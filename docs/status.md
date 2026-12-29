@@ -34,9 +34,15 @@ Before either, bring the dependencies up to date. The repository's Dependabot pa
 
 Not started: a walk through the app as a new user, and a style review.
 
-## Known issues
+## The pipelines' version
 
-**Every deploy asks projects to set up again.** The app expects its pipelines at the commit it was built from (`PIPELINE_VERSION` in `vite.config.ts`, `statusOf` in `src/cirro/setup.ts`). Any push to `main` redeploys the site, so even a change to the docs marks each project's pipelines as outdated, and **New build** can't run there until a member with permission updates them. While work is paused, merge changes that don't touch the app with `[skip ci]` in the commit message.
+A project can run pipelines only while they are registered at the version the app was built with. That version is the last commit that changed `pipelines/`, `src/cirro/pipelines.ts` or `src/cirro/setup.ts`, which together make up what the app registers in Cirro. `vite.config.ts` finds it in the git history when the app is built, and the build fails if the history is shallow or has no such commit.
+
+- A deploy that changes none of the three leaves every project's pipelines ready.
+- Any change to one of them, even to a comment, marks the pipelines in every project as outdated. **New build** can't run there until a member with permission updates them, so make such changes together. Comments in the two source files, and CLAUDE.md, still say the code comes from the commit the app was built from; correct those comments along with the next real change.
+- If something else makes the app need newer pipelines, change a file in `pipelines/` in the same commit.
+
+## Known issues
 
 **The demo's reference stays selected.** Found by reading the code, not reproduced. On **New build**, adding the demo data sets the Zika reference as a default (`demoParams` in `src/project/NewBuildPage.tsx`) and nothing clears it. If the user then picks another dataset, Zika is still selected and a run could use the wrong reference.
 

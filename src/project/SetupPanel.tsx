@@ -51,7 +51,7 @@ export function SetupPanel({ projectId, states, onDone }: { projectId: string; s
         ))}
       </ul>
       <p className="muted">
-        Code and configuration come from {PIPELINE_REPOSITORY} at the version this app was built from. Each pipeline is tagged <code>nextstrain-studio</code> and linked to the projects that set it up. Registering needs permission to add custom pipelines; changing a pipeline that's already registered (linking this project, updating it) also needs permission to manage it.
+        Code and configuration come from {PIPELINE_REPOSITORY} at the version this app uses. Each pipeline is tagged <code>nextstrain-studio</code> and linked to the projects that set it up. Registering needs permission to add custom pipelines; changing a pipeline that's already registered (linking this project, updating it) also needs permission to manage it.
       </p>
       {state.status === "error" && <p className="error-text" role="alert">{state.error}</p>}
       <button className="button button-primary" disabled={state.status === "working"} onClick={run}>
