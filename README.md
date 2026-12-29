@@ -45,7 +45,7 @@ The pipelines run locally with Docker; see each `pipelines/<name>/README.md`.
 
 ## Deploying
 
-`.github/workflows/pages.yml` tests, builds and publishes to GitHub Pages from `main`, with `deploy/tenants.json` as the tenant list. Each tenant whose users should sign in registers the production callback URL (the Pages address plus `/nextstrain-studio/`) with discovery enabled; see the Cirro app kit's deployment guide.
+`.github/workflows/pages.yml` tests, builds and publishes to GitHub Pages from `main`, with `deploy/tenants.json` as the tenant list. That list is public, so it names only Cirro's own tenants; everyone else types the first part of their Cirro address. Each tenant whose users should sign in registers the production callback URL (the Pages address plus `/nextstrain-studio/`) with discovery enabled; see the Cirro app kit's deployment guide.
 
 ## License
 

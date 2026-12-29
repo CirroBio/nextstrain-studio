@@ -121,6 +121,7 @@ if (window.top !== window.self) {
     .then((tenants) => {
       const start = startOf(tenants);
       if ("tenant" in start) return startTenant(tenants, start.tenant);
+      if ("linked" in start) return render(<SignInPage tenantName={start.linked.name} onSignIn={() => chooseTenant(start.linked)} onBack={leaveTenant} />);
       render(<App tenants={tenants} />);
     })
     .catch((e: unknown) => {

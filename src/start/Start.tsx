@@ -30,7 +30,7 @@ export function SignInPage({ tenantName, onSignIn, onBack }: { tenantName: strin
 }
 
 // The user names their Cirro: the box suggests listed tenants once SUGGEST_AFTER characters are
-// typed, and takes any Cirro's address.
+// typed, and takes any Cirro's address or its first part.
 export function SignIn({ tenants, onBack }: { tenants: Tenant[]; onBack: () => void }) {
   const [text, setText] = useState(() => lastTenant(tenants)?.name ?? "");
   // The suggestion list opens on typing and closes on a pick, Escape or leaving the box.
@@ -86,7 +86,7 @@ export function SignIn({ tenants, onBack }: { tenants: Tenant[]; onBack: () => v
               }}
               onKeyDown={onKey}
               onBlur={() => setOpen(false)}
-              placeholder="Its name or address"
+              placeholder="The first part of its address, such as acme"
               autoComplete="off"
               spellCheck={false}
               autoFocus
@@ -115,7 +115,7 @@ export function SignIn({ tenants, onBack }: { tenants: Tenant[]; onBack: () => v
             </ul>
           )}
         </div>
-        {typed && !choice && !suggestions.length && <p className="muted">Pick a suggestion, or type the address you use for Cirro, such as cirro.example.org.</p>}
+        {typed && !choice && !suggestions.length && <p className="muted">Type the first part of the address you use for Cirro, such as acme for acme.cirro.bio.</p>}
         <button className="button button-primary" disabled={!choice}>{choice ? `Log in to ${choice.name}` : "Log in"}</button>
         <button type="button" className="link-button" onClick={onBack}>Back</button>
       </form>
