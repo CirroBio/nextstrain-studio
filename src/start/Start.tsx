@@ -115,7 +115,7 @@ export function SignIn({ tenants, onBack }: { tenants: Tenant[]; onBack: () => v
             </ul>
           )}
         </div>
-        {typed && !choice && !suggestions.length && <p className="muted">Type the first part of the address you use for Cirro, such as acme for acme.cirro.bio.</p>}
+        {typed && !choice && !suggestions.length && <p className="muted">Type the first part of the address you use for Cirro, such as acme for acme.cirro.bio, or all of it.</p>}
         <button className="button button-primary" disabled={!choice}>{choice ? `Log in to ${choice.name}` : "Log in"}</button>
         <button type="button" className="link-button" onClick={onBack}>Back</button>
       </form>

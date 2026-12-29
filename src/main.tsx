@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { DataService } from "@cirrobio/sdk";
 import type { SystemInfoResponse } from "@cirrobio/api-client";
 import { activeUser, createSignIn, currentUser, forgetStoredUsers, signInError, signOut, startSignIn, usernameOf } from "./auth";
-import { chooseTenant, leaveTenant, loadTenants, startOf, takeSignInNow, type Tenant } from "./tenants";
+import { chooseTenant, forgetTenant, hostOf, landingUrl, leaveTenant, loadTenants, rememberChoice, startOf, takeSignInNow, type Tenant } from "./tenants";
 import { FatalError, SignInPage } from "./start/Start";
 import { App } from "./app/App";
 import { APP_NAME } from "./app/appInfo";
@@ -48,10 +48,12 @@ async function startTenant(tenants: Tenant[], tenant: Tenant) {
   render(<main className="centered-page"><p className="muted">Connecting to {tenant.name}…</p></main>);
   const res = await fetch(`${tenant.url}/api/info/system`).catch(() => null);
   if (!res?.ok) {
-    render(<FatalError title={`Can't reach ${tenant.name}`} message="Cirro didn't answer. Check your connection and try again." action={actions} />);
+    forgetTenant();
+    render(<FatalError title={`Can't reach ${tenant.name}`} message={`No Cirro answered at ${hostOf(tenant)}. Check the address first; if it's right, check your connection and try again.`} action={actions} />);
     return;
   }
   const system = (await res.json()) as SystemInfoResponse;
+  if (signInNow) rememberChoice(tenant);
   const tenantName = system.tenantInfo.name || tenant.name;
   if (system.maintenanceModeEnabled) {
     render(<FatalError title={`${tenantName} is in maintenance`} message="Cirro is being updated. Try again in a few minutes." action={actions} />);
@@ -121,7 +123,7 @@ if (window.top !== window.self) {
     .then((tenants) => {
       const start = startOf(tenants);
       if ("tenant" in start) return startTenant(tenants, start.tenant);
-      if ("linked" in start) return render(<SignInPage tenantName={start.linked.name} onSignIn={() => chooseTenant(start.linked)} onBack={leaveTenant} />);
+      if ("linked" in start) return render(<SignInPage tenantName={start.linked.name} onSignIn={() => chooseTenant(start.linked)} onBack={() => window.location.assign(landingUrl())} />);
       render(<App tenants={tenants} />);
     })
     .catch((e: unknown) => {

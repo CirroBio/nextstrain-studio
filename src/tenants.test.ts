@@ -53,12 +53,21 @@ describe("tenantNamed", () => {
     for (const text of ["Cirro", "app", "app.cirro.bio"]) expect(tenantNamed(text, LISTED)).toBe(LISTED[0]);
   });
 
+  it("waits for a pick while a first part matches suggestions, but takes a whole address", () => {
+    const listed = [...LISTED, { id: "demo", name: "Cirro demo", url: "https://demo.cirro.bio" }];
+    for (const text of ["cir", " Cir ", "dem"]) expect(tenantNamed(text, listed)).toBeNull();
+    expect(tenantNamed("cir.cirro.bio", listed)?.url).toBe("https://cir.cirro.bio");
+    expect(tenantNamed("mo.cirro.bio", listed)?.url).toBe("https://mo.cirro.bio");
+    expect(tenantNamed("demo", listed)).toBe(listed[1]);
+    expect(tenantNamed("acme", listed)).toEqual(ACME);
+  });
+
   it("still takes a whole address on another domain", () => {
     expect(tenantNamed("https://cirro.example.org", LISTED)).toEqual(ELSEWHERE);
   });
 
   it("takes nothing that isn't an address", () => {
-    for (const text of ["", "  ", "acme labs", "-acme", "acme-", "https://acme.cirro.bio/api", "acme@evil.example", "x".repeat(64)]) expect(tenantNamed(text, LISTED)).toBeNull();
+    for (const text of ["", "  ", "acme labs", "-acme", "acme-", "-acme.cirro.bio", "acme-.cirro.bio", "acme.-example.org", `${"x".repeat(64)}.cirro.bio`, "https://acme.cirro.bio/api", "acme@evil.example", "x".repeat(64)]) expect(tenantNamed(text, LISTED)).toBeNull();
   });
 });
 
@@ -78,6 +87,13 @@ describe("startOf", () => {
       expect(new URL(opened).search).toBe("?tenant=acme&project=p1");
       location.search = new URL(opened).search;
       expect(startOf(LISTED)).toEqual({ tenant: ACME });
+    }
+  });
+
+  it("ignores a link to a deeper host on cirro.bio, where apps are served, or to a malformed one", () => {
+    for (const named of ["other.apps.cirro.bio", "apps.acme.cirro.bio", "-acme.cirro.bio", "acme-.cirro.bio", "-acme"]) {
+      location.search = `?tenant=${named}`;
+      expect(startOf(LISTED)).toEqual({ signedOut: true });
     }
   });
 

@@ -73,6 +73,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-
   box-shadow: var(--cal-shadow-raised);
 }
 .card.narrow { max-width: 520px; }
+.centered-page, .start-card { overflow-wrap: anywhere; }
 .centered-page { min-height: 100vh; display: grid; place-items: center; padding: var(--cal-space-6); }
 .page { max-width: 1180px; margin: 0 auto; padding: var(--cal-space-6); }
 .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--cal-space-4); }
