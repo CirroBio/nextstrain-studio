@@ -2,7 +2,7 @@ import React, { type ErrorInfo, type ReactNode } from "react";
 import ReactDOM from "react-dom/client";
 import { DataService } from "@cirrobio/sdk";
 import type { SystemInfoResponse } from "@cirrobio/api-client";
-import { activeUser, createSignIn, currentUser, forgetStoredUsers, signInError, signOut, startSignIn, usernameOf } from "./auth";
+import { activeUser, createSignIn, currentUser, forgetStoredUsers, hasSignedInUser, signInError, signOut, startSignIn, usernameOf } from "./auth";
 import { chooseTenant, forgetTenant, hostOf, landingUrl, leaveTenant, loadTenants, rememberChoice, startOf, takeSignInNow, type Tenant } from "./tenants";
 import { FatalError, SignInPage } from "./start/Start";
 import { App } from "./app/App";
@@ -48,7 +48,8 @@ async function startTenant(tenants: Tenant[], tenant: Tenant) {
   render(<main className="centered-page"><p className="muted">Connecting to {tenant.name}…</p></main>);
   const res = await fetch(`${tenant.url}/api/info/system`).catch(() => null);
   if (!res?.ok) {
-    forgetTenant();
+    // Someone signed in there stays with it, so a reload tries again.
+    if (!hasSignedInUser(tenant.url)) forgetTenant();
     render(<FatalError title={`Can't reach ${tenant.name}`} message={`No Cirro answered at ${hostOf(tenant)}. Check the address first; if it's right, check your connection and try again.`} action={actions} />);
     return;
   }

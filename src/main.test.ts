@@ -72,6 +72,19 @@ describe("an address that doesn't answer", () => {
     expect(localStorage.getItem("nextstrain-studio.last-tenant")).toBe("demo");
   });
 
+  it("stays open for someone signed in to it, so a reload tries again", async () => {
+    localStorage.setItem("nextstrain-studio.tenant", "acme");
+    sessionStorage.setItem("oidc.user:https://acme.cirro.bio:client", "{}");
+    answers = () => new Response(null, { status: 503 });
+    for (const load of ["first", "reload"]) {
+      await open("");
+      await vi.waitFor(() => expect(html(), load).toContain("reach acme.cirro.bio"));
+    }
+    answers = () => Response.json({ tenantInfo: { name: "Acme Labs" }, maintenanceModeEnabled: true });
+    await open("");
+    await vi.waitFor(() => expect(html()).toContain("Acme Labs is in maintenance"));
+  });
+
   it("is remembered once it answers, when the user chose it", async () => {
     answers = (url) =>
       url.endsWith("/api/info/system") ? Response.json({ tenantInfo: { name: "Acme Labs" } })
