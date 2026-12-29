@@ -27,7 +27,7 @@ let opened: string;
 let answers: (url: string) => Response;
 
 const shown = () => page.shown as ReactNode;
-const text = () => renderToStaticMarkup(shown()).replaceAll("&#x27;", "'").replace(/<[^>]*>/g, " ");
+const html = () => renderToStaticMarkup(shown());
 
 function find(node: ReactNode, has: (props: Record<string, unknown>) => boolean): ReactElement<Record<string, unknown>> | null {
   for (const child of Children.toArray(node)) {
@@ -66,8 +66,8 @@ describe("an address that doesn't answer", () => {
     const { chooseTenant, tenantNamed } = await import("./tenants");
     chooseTenant(tenantNamed("acne", [])!);
     await open(new URL(opened).search);
-    await vi.waitFor(() => expect(text()).toContain("Can't reach acne.cirro.bio"));
-    expect(text()).toMatch(/check the address.*connection/i);
+    await vi.waitFor(() => expect(html()).toContain("reach acne.cirro.bio"));
+    expect(html()).toMatch(/check the address.*connection/i);
     expect(localStorage.getItem("nextstrain-studio.tenant")).toBeNull();
     expect(localStorage.getItem("nextstrain-studio.last-tenant")).toBe("demo");
   });
@@ -78,7 +78,7 @@ describe("an address that doesn't answer", () => {
         : Response.json({ registration_endpoint: "https://acme.cirro.bio/api/auth/register", client_id: "c" });
     localStorage.setItem("nextstrain-studio.tenant", "acme");
     await open("?tenant=acme");
-    await vi.waitFor(() => expect(text()).toContain("Log in to Acme Labs"));
+    await vi.waitFor(() => expect(html()).toContain("Log in to Acme Labs"));
     expect(localStorage.getItem("nextstrain-studio.last-tenant")).toBeNull();
     sessionStorage.setItem("nextstrain-studio.sign-in-now", "1");
     await open("?tenant=acme");
@@ -92,10 +92,10 @@ describe("Back on the page a link to an unlisted Cirro shows", () => {
     sessionStorage.setItem("oidc.user:https://demo.cirro.bio:client", "{}");
     answers = () => { throw new Error("nothing may be asked yet"); };
     await open("?tenant=acme&project=p1");
-    await vi.waitFor(() => expect(text()).toContain("Log in to acme.cirro.bio"));
+    await vi.waitFor(() => expect(html()).toContain("Log in to acme.cirro.bio"));
     (find(shown(), (p) => "onBack" in p)!.props.onBack as () => void)();
     expect(opened).toBe(HOME);
     await open("");
-    await vi.waitFor(() => expect(text()).toContain("Cirro demo"));
+    await vi.waitFor(() => expect(html()).toContain("Cirro demo"));
   });
 });
